@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚨 SSRP | Sovereign State RP 🚨 | Hamburg Emergency Private</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* BRIGHTER Hamburg Emergency Background */
+        .hero-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://insider-gaming.com/wp-content/uploads/2025/12/emergency-hamburg-cover-1024x597.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            z-index: -2;
+            filter: brightness(0.75) contrast(1.3) saturate(1.4);
+            animation: bgZoom 25s ease-in-out infinite;
+        }
+
+        @keyframes bgZoom {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, 
+                rgba(10,10,35,0.65) 0%, 
+                rgba(26,0,51,0.75) 50%, 
+                rgba(0,0,0,0.85) 100%);
+            z-index: -1;
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255,50,50,0.8);
+            border-radius: 50%;
+            animation: float 4s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+
+        .header {
+            position: relative;
+            background: rgba(0,0,0,0.88);
+            backdrop-filter: blur(30px);
+            padding: 1rem 0;
+            box-shadow: 0 15px 50px rgba(255,0,0,0.5);
+            z-index: 10;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.2rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ff0040, #00ff88, #5865f2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: glow 1.8s ease-in-out infinite alternate;
+        }
+
+        .logo span {
+            font-size: 1.1em;
+            background: linear-gradient(45deg, #ffaa00, #ffdd00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 12px #ff0040); }
+            to { filter: drop-shadow(0 0 28px #00ff88); }
+        }
+
+        .discord-btn {
+            background: linear-gradient(45deg, #5865f2, #7289da);
+            color: white;
+            padding: 14px 35px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.15rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(88,101,242,0.6);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .discord-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(88,101,242,0.8);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 160px 2rem 120px;
+            position: relative;
+            z-index: 5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', monospace;
+            font-size: 5.5rem;
+            font-weight: 900;
+            margin-bottom: 1.8rem;
+            background: linear-gradient(45deg, #ff0040, #00ff88, #5865f2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: slideIn 1.4s ease-out;
+            letter-spacing: 5px;
+        }
+
+        .hero .subtitle {
+            font-size: 1.9rem;
+            margin-bottom: 3rem;
+            color: #ffffff;
+            font-weight: 400;
+            max-width: 850px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: slideIn 1.4s ease-out 0.5s both;
+        }
+
+        .game-badge {
+            background: linear-gradient(45deg, #ff0040, #ff6600);
+            color: white;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.25rem;
+            display: inline-block;
+            margin-bottom: 3.5rem;
+            box-shadow: 0 20px 50px rgba(255,0,64,0.6);
+            animation: pulseGlow 1.8s infinite;
+            letter-spacing: 1.5px;
+        }
+
+        .owner-badge {
+            background: linear-gradient(45deg, #ffd700, #ffaa00);
+            color: #000000;
+            padding: 14px 30px;
+            border-radius: 35px;
+            font-weight: 700;
+            font-size: 1.15rem;
+            display: inline-block;
+            margin: 2.5rem auto;
+            box-shadow: 0 12px 35px rgba(255,215,0,0.7);
+            animation: ownerGlow 1.8s infinite;
+        }
+
+        /* SIMPLE scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Events still fast */
+        .events .fade-in {
+            transition: all 0.4s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 3rem;
+            max-width: 1100px;
+            margin: 5rem auto;
+        }
+
+        .status-card {
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(25px);
+            padding: 3.5rem 2.5rem;
+            border-radius: 35px;
+            text-align: center;
+            border: 3px solid rgba(255,255,255,0.25);
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+            color: #ffffff;
+        }
+
+        .status-card h3, .status-card div {
+            color: #ffffff;
+        }
+
+        .status-number {
+            font-family: 'Orbitron', monospace;
+            font-size: 4rem;
+            font-weight: 900;
+            color: #00ff88;
+            margin-bottom: 1rem;
+        }
+
+        .status-icon {
+            font-size: 4.5rem;
+            margin-bottom: 2rem;
+            display: block;
+            color: #ffffff;
+        }
+
+        /* SIMPLE TEXT COLORS FOR ALL SECTIONS */
+        .features, .partners, .events, .footer {
+            color: #ffffff;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 4.2rem;
+            text-align: center;
+            margin-bottom: 5.5rem;
+            background: linear-gradient(45deg, #ff0040, #00ff88, #5865f2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 3px;
+        }
+
+        .feature-card, .event-item, .partners {
+            color: #ffffff;
+        }
+
+        .feature-card h3, .event-title {
+            color: #ffffff;
+        }
+
+        .event-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.4rem;
+            margin-bottom: 1.5rem;
+            color: #ff0040;
+        }
+
+        /* Rest of layout styles (same as before but simple colors) */
+        .features { max-width: 1200px; margin: 140px auto; padding: 0 2rem; position: relative; z-index: 5; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 3.5rem; }
+        .feature-card { background: rgba(0,0,0,0.85); backdrop-filter: blur(35px); padding: 4rem 3.5rem; border-radius: 35px; border: 3px solid rgba(255,255,255,0.2); transition: all 0.5s ease; position: relative; overflow: hidden; }
+        .feature-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 7px; background: linear-gradient(90deg, #ff0040, #00ff88, #5865f2, #ffaa00); animation: shimmer 4s infinite; }
+        @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+        .feature-card:hover { transform: translateY(-20px); box-shadow: 0 40px 80px rgba(0,0,0,0.7); border-color: rgba(0,255,136,0.6); }
+        .feature-icon { font-size: 5rem; margin-bottom: 2.5rem; display: block; color: #ffffff; }
+        
+        .partners { background: rgba(0,0,0,0.92); backdrop-filter: blur(35px); padding: 140px 2rem; text-align: center; margin: 160px 0; border-radius: 45px; margin-left: 2rem; margin-right: 2rem; border: 3px solid rgba(255,255,255,0.2); position: relative; z-index: 5; }
+        .partners-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 3.5rem; max-width: 1200px; margin: 5rem auto 0; }
+        .partner-logo { background: rgba(255,255,255,0.2); height: 160px; border-radius: 30px; display: flex; align-items: center; justify-content: center; font-size: 3.5rem; transition: all 0.6s ease; border: 4px solid transparent; backdrop-filter: blur(15px); color: #ffffff; }
+        .partner-logo:hover { background: linear-gradient(45deg, #00ff88, #5865f2); transform: scale(1.25) rotate(10deg); border-color: #fff; box-shadow: 0 25px 50px rgba(0,255,136,0.5); }
+        
+        .events { max-width: 1200px; margin: 160px auto; padding: 0 2rem; position: relative; z-index: 5; }
+        .event-item { background: linear-gradient(135deg, rgba(255,0,64,0.25), rgba(0,255,136,0.2)); border: 4px solid rgba(255,0,64,0.6); padding: 3.5rem; border-radius: 35px; margin-bottom: 3.5rem; transition: all 0.5s ease; position: relative; overflow: hidden; color: #ffffff; }
+        .event-item:hover { border-color: #ff0040; box-shadow: 0 0 70px rgba(255,0,64,0.8); transform: translateY(-12px); }
+        
+        .footer { background: rgba(0,0,0,0.96); backdrop-filter: blur(40px); padding: 6rem 2rem 3rem; text-align: center; border-top: 5px solid rgba(255,255,255,0.3); position: relative; z-index: 5; margin-top: 120px; color: #ffffff; }
+        .private-badge { position: absolute; top: 30px; right: 30px; background: linear-gradient(45deg, #ff0040, #ff6600); color: white; padding: 15px 30px; border-radius: 35px; font-weight: 700; font-size: 1.1rem; box-shadow: 0 12px 35px rgba(255,0,64,0.7); animation: blink 1.8s infinite; }
+        @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0.5; } }
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 4rem; }
+            .status-grid, .features-grid { grid-template-columns: 1fr; }
+            .logo { font-size: 1.9rem; }
+            .section-title { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero-bg"></div>
+    <div class="bg-overlay"></div>
+    <div class="particles" id="particles"></div>
+    
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">
+                🚨 <span>SSRP</span> | Sovereign State RP 🚨
+            </div>
+            <a href="https://discord.gg/2KCHMVN95D" target="_blank" class="discord-btn">
+                <i class="fab fa-discord"></i> JOIN PRIVATE SERVER
+            </a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="private-badge">🛡️ PRIVATE RP</div>
+        <h1>🚨 SOVEREIGN STATE RP 🚨</h1>
+        <p class="subtitle">Hamburg Emergency • Private Roblox RP • Elite Community</p>
+        <div class="game-badge">
+            🎮 HAMBURG EMERGENCY • PRIVATE SERVER
+        </div>
+        <div class="owner-badge">
+            👑 Owner: @m4x_678
+        </div>
+        
+        <div class="status-grid">
+            <div class="status-card fade-in">
+                <i class="fas fa-fire status-icon"></i>
+                <div class="status-number" data-count="289">0</div>
+                <div>🚨 ACTIVE CALLS</div>
+            </div>
+            <div class="status-card fade-in">
+                <i class="fas fa-trophy status-icon"></i>
+                <div class="status-number" data-count="156">0</div>
+                <div>⭐ TOP COMMUNITY</div>
+            </div>
+            <div class="status-card fade-in">
+                <i class="fas fa-clock status-icon"></i>
+                <div class="status-number" data-count="247">0</div>
+                <div>⏰ HOURS RUNNING</div>
+            </div>
+            <div class="status-card fade-in">
+                <i class="fas fa-crown status-icon"></i>
+                <div class="status-number" data-count="1">0</div>
+                <div>👑 ELITE SERVER</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <h2 class="section-title">⚡ ELITE PRIVATE FEATURES</h2>
+        <div class="features-grid">
+            <div class="feature-card fade-in">
+                <i class="fas fa-ambulance feature-icon"></i>
+                <h3>🚑 ADVANCED EMS</h3>
+                <p>Realistic trauma care, air ambulance, mass casualty response. Private protocols only.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <i class="fas fa-hard-hat feature-icon"></i>
+                <h3>🚒 FIRE OPS</h3>
+                <p>Heavy rescue, hazmat teams, wildland response. Custom fire mechanics.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <i class="fas fa-shield-alt feature-icon"></i>
+                <h3>🚔 STATE POLICE</h3>
+                <p>SWAT, K9, highway patrol, undercover ops. Sovereign State jurisdiction.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <i class="fas fa-users feature-icon"></i>
+                <h3>👥 PREMIUM CIVS</h3>
+                <p>Businesses, protests, realistic city life. Whitelist approved only.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <i class="fas fa-crown feature-icon"></i>
+                <h3>👑 PRIVATE ACCESS</h3>
+                <p>Exclusive vehicles, custom maps, VIP dispatch. Owner: @m4x_678</p>
+            </div>
+            <div class="feature-card fade-in">
+                <i class="fas fa-bolt feature-icon"></i>
+                <h3>⚡ 24/7 OPERATIONS</h3>
+                <p>Non-stop professional roleplay. Elite staff team management.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="partners">
+        <h2 class="section-title">🤝 EXCLUSIVE PARTNERS</h2>
+        <p style="font-size: 1.5rem; margin-bottom: 3rem;">SSRP • Sovereign State Network</p>
+        <div class="partners-grid">
+            <div class="partner-logo"><i class="fas fa-crown"></i></div>
+            <div class="partner-logo"><i class="fas fa-fire"></i></div>
+            <div class="partner-logo"><i class="fas fa-ambulance"></i></div>
+            <div class="partner-logo"><i class="fas fa-gavel"></i></div>
+            <div class="partner-logo"><i class="fas fa-helicopter"></i></div>
+            <div class="partner-logo"><i class="fas fa-ship"></i></div>
+            <div class="partner-logo"><i class="fas fa-mountain"></i></div>
+            <div class="partner-logo"><i class="fas fa-globe"></i></div>
+        </div>
+    </section>
+
+    <section class="events">
+        <h2 class="section-title">🎯 TODAY'S LIVE EVENTS</h2>
+        <div class="event-item fade-in">
+            <h3 class="event-title">🚨 MCI - CHEMICAL SPILL</h3>
+            <p><strong>🔴 LIVE NOW</strong> | 47 casualties | Multi-agency response</p>
+        </div>
+        <div class="event-item fade-in">
+            <h3 class="event-title">🏎️ HIGHWAY PURSUIT</h3>
+            <p><strong>8PM EST</strong> | Armed suspects | State Police + Air Unit</p>
+        </div>
+        <div class="event-item fade-in">
+            <h3 class="event-title">🔥 INDUSTRIAL FIRE</h3>
+            <p><strong>10PM EST</strong> | Factory explosion | Hazmat + Heavy Rescue</p>
+        </div>
+        <div class="event-item fade-in">
+            <h3 class="event-title">🚁 HELI CRASH</h3>
+            <p><strong>Midnight</strong> | Remote mountain rescue | Air Ops exclusive</p>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div style="max-width: 900px; margin: 0 auto;">
+            <h2 style="font-size: 3.5rem; margin-bottom: 2rem;">🔴 JOIN THE ELITE</h2>
+            <p style="font-size: 1.6rem; margin-bottom: 2.5rem;">
+                Sovereign State RP • Hamburg Emergency Private Server<br>
+                Owner: <strong>@m4x_678</strong> | Premium Whitelisted Community
+            </p>
+            <a href="https://discord.gg/2KCHMVN95D" target="_blank" class="discord-btn" style="font-size: 2rem; padding: 30px 70px;">
+                <i class="fab fa-discord"></i> APPLY FOR PRIVATE ACCESS
+            </a>
+            <div style="margin-top: 4rem;">
+                <p style="font-size: 1.3rem; margin-bottom: 1.5rem;">https://discord.gg/2KCHMVN95D</p>
+                <p>© 2024 SSRP | Sovereign State Roleplay | Owner @m4x_678</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 80; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.width = particle.style.height = (Math.random() * 5 + 2) + 'px';
+                particle.style.animationDelay = Math.random() * 4 + 's';
+                particle.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        function animateCounters() {
+            const counters = document.querySelectorAll('.status-number');
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-count'));
+                const increment = target / 120;
+                let current = 0;
+                const updateCounter = () => {
+                    if (current < target) {
+                        current += increment;
+                        counter.textContent = Math.ceil(current);
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.textContent = target;
+                    }
+                };
+                setTimeout(updateCounter, 600);
+            });
+        }
+
+        function handleScrollAnimations() {
+            const elements = document.querySelectorAll('.fade-in');
+            elements.forEach((element, index) => {
+                const elementTop = element.getBoundingClientRect().top;
+                let triggerPoint = 250;
+                if (element.closest('.events')) {
+                    triggerPoint = 100;
+                }
+                if (elementTop < window.innerHeight - triggerPoint) {
+                    setTimeout(() => {
+                        element.classList.add('visible');
+                    }, index * 100);
+                }
+            });
+        }
+
+        window.addEventListener('load', () => {
+            createParticles();
+            animateCounters();
+            handleScrollAnimations();
+        });
+
+        window.addEventListener('scroll', handleScrollAnimations);
+
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const heroBg = document.querySelector('.hero-bg');
+            heroBg.style.transform = `translateY(${scrolled * 0.6}px)`;
+        });
+    </script>
+</body>
+</html>
